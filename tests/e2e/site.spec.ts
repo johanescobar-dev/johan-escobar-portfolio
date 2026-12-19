@@ -37,3 +37,15 @@ test("all localized pages respond", async ({ request }) => {
   }
   expect((await request.get("/missing-test/")).status()).toBe(404);
 });
+test("published contact and demo capture", async ({ page }) => {
+  await page.goto("/es/");
+  await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute(
+    "href",
+    "mailto:arangoescobarjohansammir@gmail.com",
+  );
+  const shot = page.locator("figure img").first();
+  await shot.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => shot.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBe(1360);
+});

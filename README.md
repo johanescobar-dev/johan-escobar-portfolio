@@ -44,4 +44,4 @@ Para volver a una versión anterior usa el historial de despliegues del Worker y
 
 El formulario permanece oculto sin NEXT_PUBLIC_TURNSTILE_KEY. Configura TURNSTILE_SECRET, RESEND_KEY, MAIL_FROM y MAIL_TO como secretos del Worker. Verifica el remitente en Resend, limita las solicitudes por IP para /api/contact, autoriza el host en Turnstile y añade la clave pública como variable de compilación. Comprueba el estado de error y la llegada de un envío autorizado al buzón. Nunca guardes claves en Git. La aceptación de la API no garantiza recepción.
 
-Las capturas pertenecen al propio portafolio. Los diagramas explican procesos y no sustituyen capturas de aplicaciones. Los proyectos externos mantienen sus licencias. Las fuentes se distribuyen con sus licencias en public/fonts.
+Las capturas de portada muestran el portafolio. La imagen de Billar y Tejo procede del panel remoto autorizado en modo demo con datos ficticios. Los diagramas explican procesos y no sustituyen capturas de aplicaciones. Los proyectos externos mantienen sus licencias. Las fuentes se distribuyen con sus licencias en public/fonts.

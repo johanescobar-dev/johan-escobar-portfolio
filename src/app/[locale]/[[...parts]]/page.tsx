@@ -25,7 +25,8 @@ export function generateStaticParams({
     ...projects.map((p) => ({ parts: [folder, p.slug] })),
   ];
 }
-import { base } from "@/content/site";
+import Image from "next/image";
+import { base, email } from "@/content/site";
 export async function generateMetadata({ params }: Props) {
   const { locale, parts } = await params;
   const slug = parts?.[1] || (parts?.length ? "all" : "");
@@ -287,6 +288,11 @@ export default async function Page({ params }: Props) {
                     <a className="label" href={github}>
                       GitHub / johanescobar-dev ↗
                     </a>
+                    <p>
+                      <a className="email" href={"mailto:" + email}>
+                        {email}
+                      </a>
+                    </p>
                     <Contact es={es} />
                   </div>
                 </section>
@@ -304,15 +310,24 @@ export default async function Page({ params }: Props) {
 }
 function Shot({ es }: { es: boolean }) {
   return (
-    <div className="sequence">
-      {(es
-        ? ["Caja local", "Sincronización", "Panel remoto"]
-        : ["Local till", "Synchronization", "Remote dashboard"]
-      ).map((v, i) => (
-        <div key={v}>
-          <small>0{i + 1}</small> {v}
-        </div>
-      ))}
-    </div>
+    <figure>
+      <a href="/billar.png">
+        <Image
+          width={1360}
+          height={880}
+          src="/billar.png"
+          alt={
+            es
+              ? "Alertas del panel remoto de Billar y tejo con aviso de sincronización atrasada"
+              : "Billar y tejo remote dashboard with a delayed synchronization warning"
+          }
+        />
+      </a>
+      <figcaption>
+        {es
+          ? "Panel remoto · Datos de demostración · Ampliar ↗"
+          : "Remote dashboard · Demo data · Enlarge ↗"}
+      </figcaption>
+    </figure>
   );
 }
