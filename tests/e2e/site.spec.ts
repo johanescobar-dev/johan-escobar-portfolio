@@ -86,3 +86,31 @@ test("live contact configuration and invalid input", async ({
     await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
   }
 });
+test("recruiters can find skills and supporting evidence in both languages", async ({
+  page,
+}) => {
+  for (const lang of ["es", "en"]) {
+    await page.goto("/" + lang + "/");
+    await page.locator('.hero a[href="#skills"]').click();
+    const skills = page.locator("#skills");
+    for (const tech of [
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "PHP",
+      "Java",
+      "Python",
+      "Playwright",
+    ]) {
+      await expect(skills).toContainText(tech);
+    }
+    await expect(skills.locator('a[href*="sj-aurum"]')).toHaveCount(1);
+    await expect(skills.locator("a.practice")).toHaveCount(3);
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute("content", /TypeScript/);
+  }
+});

@@ -1,3 +1,4 @@
+import { Skills } from "@/components/Skills";
 import { notFound } from "next/navigation";
 import { createTranslator } from "next-intl";
 import { Nav } from "@/components/Nav";
@@ -42,8 +43,8 @@ export async function generateMetadata({ params }: Props) {
   const description =
     project?.[locale][1] ||
     (locale === "es"
-      ? "Desarrollador de software en Guadalajara de Buga, Colombia. Proyectos, código y formación."
-      : "Software developer in Buga, Colombia. Projects, source code and education.");
+      ? "Desarrollador de software en Buga, Colombia. TypeScript, React, Node.js y PostgreSQL en proyectos de comercio electrónico, gestión de caja y mapas."
+      : "Software developer in Buga, Colombia. TypeScript, React, Node.js and PostgreSQL for e-commerce, point of sale and mapping projects.");
   return {
     title,
     description,
@@ -116,6 +117,14 @@ export default async function Page({ params }: Props) {
                     url: company,
                   },
                   sameAs: [github],
+                  knowsAbout: [
+                    "TypeScript",
+                    "JavaScript",
+                    "SQL",
+                    "React",
+                    "Node.js",
+                    "PostgreSQL",
+                  ],
                 },
               }),
             }}
@@ -132,11 +141,12 @@ export default async function Page({ params }: Props) {
             <Mark />
             <p>
               {es
-                ? "Desarrollo software en Buga, Colombia. Mis proyectos van desde una caja que funciona sin internet hasta un mapa de daños viales. Fundé Sammir Technologies."
-                : "I build software in Buga, Colombia. My projects range from an offline point of sale to a map of road damage. I founded Sammir Technologies."}
+                ? "Soy desarrollador de software en Buga, Colombia. Uso TypeScript, React, Node.js y SQL en proyectos como una caja que funciona sin internet y un mapa para reportar daños viales."
+                : "I build software in Buga, Colombia. I use TypeScript, React, Node.js and SQL in projects ranging from an offline point of sale to a map for reporting road damage."}
             </p>
             <div className="actions">
               <a href="#projects">{es ? "Ver proyectos" : "View projects"} ↓</a>
+              <a href="#skills">{es ? "Tecnologías" : "Tech stack"} ↓</a>
               <a href={github}>GitHub ↗</a>
               <a href="#contact">{es ? "Contacto" : "Contact"} ↘</a>
             </div>
@@ -271,20 +281,7 @@ export default async function Page({ params }: Props) {
                     </a>
                   </div>
                 </section>
-                <section className="split" id="skills">
-                  <h2>{es ? "Habilidades" : "Skills"}</h2>
-                  <div>
-                    {projects.map((item) => (
-                      <a
-                        className="row"
-                        key={item.slug}
-                        href={path(l, item.slug)}
-                      >
-                        {item.title} ↗<small>{item.tech.join(" · ")}</small>
-                      </a>
-                    ))}
-                  </div>
-                </section>
+                <Skills lang={l} />
                 <section className="split" id="education">
                   <h2>{es ? "Formación" : "Education"}</h2>
                   <div>
