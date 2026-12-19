@@ -41,8 +41,8 @@ export function Contact({ es }: { es: boolean }) {
           if (res.status === 429) {
             status(
               es
-                ? "Demasiados intentos. Espera un minuto."
-                : "Too many attempts. Wait one minute.",
+                ? "Demasiados intentos. Usa el enlace de correo."
+                : "Too many attempts. Use the email link.",
             );
             return;
           }
@@ -105,8 +105,8 @@ export function Contact({ es }: { es: boolean }) {
       </label>
       <p>
         {es
-          ? "Uso estos datos para responder a tu consulta. Cloudflare verifica el envío y Resend procesa el correo."
-          : "I use these details to reply. Cloudflare verifies the submission and Resend processes the email."}
+          ? "Uso estos datos para responder a tu consulta. Cloudflare verifica el envío y Formspree almacena el mensaje y me lo envía por correo."
+          : "I use these details to reply. Cloudflare verifies the submission and Formspree stores your message and emails it to me."}
       </p>
       <Turnstile
         key={key}

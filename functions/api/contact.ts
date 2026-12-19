@@ -1,21 +1,20 @@
 import { z } from "zod";
-import { email as recipient } from "../../src/content/contact";
+
 type Env = {
   TURNSTILE_SITE_KEY?: string;
   CONTACT_LIMIT?: {
     limit: (input: { key: string }) => Promise<{ success: boolean }>;
   };
   TURNSTILE_SECRET: string;
-  RESEND_KEY: string;
-  MAIL_FROM: string;
+  FORMSPREE_FORM_ID?: string;
 };
 export function ready(env: Env) {
   return Boolean(
     env.CONTACT_LIMIT &&
     env.TURNSTILE_SITE_KEY &&
     env.TURNSTILE_SECRET &&
-    env.RESEND_KEY &&
-    z.email().safeParse(env.MAIL_FROM).success,
+    env.FORMSPREE_FORM_ID &&
+    /^[a-zA-Z0-9]{6,32}$/.test(env.FORMSPREE_FORM_ID),
   );
 }
 const schema = z.object({
@@ -74,24 +73,28 @@ export async function onRequestPost({
       check.hostname !== url.hostname
     )
       return reply(403);
-    const sent = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer " + env.RESEND_KEY,
-        "Content-Type": "application/json",
+    const sent = await fetch(
+      "https://formspree.io/f/" + env.FORMSPREE_FORM_ID,
+      {
+        method: "POST",
+        redirect: "error",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          subject: "Contacto · Johan Escobar",
+        }),
+        signal: AbortSignal.timeout(10000),
       },
-      body: JSON.stringify({
-        from: env.MAIL_FROM,
-        to: [recipient],
-        subject: "Contacto · Johan Escobar",
-        reply_to: email,
-        text: [name, email, message].join("\n\n"),
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-    return reply(
-      sent.ok && ((await sent.json()) as { id?: string }).id ? 200 : 502,
     );
+    if (sent.status === 429) return reply(429);
+    if (!sent.ok) return reply(502);
+    const data = (await sent.json()) as { ok?: boolean; errors?: unknown[] };
+    return reply(data.ok === true && !data.errors?.length ? 200 : 502);
   } catch {
     return reply(502);
   }

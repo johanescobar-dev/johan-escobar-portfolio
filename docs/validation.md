@@ -28,4 +28,4 @@ Los valores son de laboratorio y pueden variar. No hay datos de campo suficiente
 
 ## Alcance pendiente
 
-La publicación se ejecutó con Wrangler. La integración continua valida el código. Activar la entrega automática requiere credenciales de despliegue independientes en GitHub Actions. Queda por verificar la recepción real del formulario cuando se habiliten Turnstile y Resend. El enlace de correo abre el cliente del visitante. No se ha probado el envío de mensajes. El CV requiere un PDF autorizado. Quedan pendientes las pruebas en Firefox y WebKit.
+La publicación se ejecutó con Wrangler. La integración continua valida el código. Activar la entrega automática requiere credenciales de despliegue independientes en GitHub Actions. Queda por verificar la recepción real del formulario cuando se habiliten Turnstile y Formspree. El enlace de correo abre el cliente del visitante. No se ha probado el envío de mensajes. El CV requiere un PDF autorizado. En la revisión 750997b se ejecutaron las seis pruebas de producción en Chromium, Firefox y WebKit. Las 18 pasaron con el formulario oculto por falta de configuración.

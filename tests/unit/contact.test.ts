@@ -17,8 +17,7 @@ test("contact rejects foreign origins, invalid input and missing settings", asyn
         }),
         env: {
           TURNSTILE_SECRET: "",
-          RESEND_KEY: "",
-          MAIL_FROM: "",
+          FORMSPREE_FORM_ID: "",
         },
       })
     ).status;
@@ -36,14 +35,14 @@ test("contact rejects foreign origins, invalid input and missing settings", asyn
 });
 import { vi, afterEach } from "vitest";
 import worker from "../../functions/worker";
-import { email } from "../../src/content/site";
+
 const origin = "https://example.org";
 const settings = {
   CONTACT_LIMIT: { limit: async () => ({ success: true }) },
   TURNSTILE_SITE_KEY: "public",
   TURNSTILE_SECRET: "private",
-  MAIL_FROM: "mail@example.org",
-  RESEND_KEY: "private",
+
+  FORMSPREE_FORM_ID: "private",
   ASSETS: { fetch: async () => new Response() },
 };
 const tokenResult = {
@@ -74,13 +73,13 @@ function post(env = settings) {
   );
 }
 test("only public key is visible and only when configured", async () => {
-  for (const RESEND_KEY of ["", "private"]) {
+  for (const FORMSPREE_FORM_ID of ["", "private"]) {
     const response = await worker.fetch(new Request(origin + "/api/contact"), {
       ...settings,
-      RESEND_KEY,
+      FORMSPREE_FORM_ID,
     });
     expect(await response.json()).toEqual({
-      siteKey: RESEND_KEY ? "public" : null,
+      siteKey: FORMSPREE_FORM_ID ? "public" : null,
     });
     expect(response.headers.get("cache-control")).toBe("no-store");
   }
@@ -109,9 +108,11 @@ test.each([
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 test.each([
-  [200, { id: "test" }, 200],
+  [200, { ok: true }, 200],
   [200, {}, 502],
-  [500, { id: "test" }, 502],
+  [200, { ok: false }, 502],
+  [429, {}, 429],
+  [500, { ok: true }, 502],
 ] as const)(
   "confirm only an accepted delivery %o %o",
   async (code, data, expected) => {
@@ -123,10 +124,12 @@ test.each([
     const response = await post();
     expect(response.status).toBe(expected);
     expect(await response.json()).toEqual({ accepted: expected === 200 });
-    expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({
-      to: [email],
-      reply_to: "test@example.org",
-      from: settings.MAIL_FROM,
+    expect(fetch.mock.calls[1][0]).toBe("https://formspree.io/f/private");
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
+      name: "Test",
+      email: "test@example.org",
+      message: "Test message",
+      subject: "Contacto · Johan Escobar",
     });
   },
 );
