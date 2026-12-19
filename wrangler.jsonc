@@ -3,6 +3,13 @@
   "main": "functions/worker.ts",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "703214",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",

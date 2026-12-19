@@ -1,4 +1,4 @@
-import { onRequestPost } from "./api/contact";
+import { onRequestPost, ready } from "./api/contact";
 type Env = Parameters<typeof onRequestPost>[0]["env"] & {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 };
@@ -6,6 +6,11 @@ const worker = {
   fetch(request: Request, env: Env) {
     if (new URL(request.url).pathname !== "/api/contact")
       return env.ASSETS.fetch(request);
+    if (request.method === "GET")
+      return Response.json(
+        { siteKey: ready(env) ? env.TURNSTILE_SITE_KEY : null },
+        { headers: { "Cache-Control": "no-store" } },
+      );
     if (request.method !== "POST") return new Response(null, { status: 405 });
     return onRequestPost({ request, env });
   },

@@ -1,16 +1,32 @@
 "use client";
 import { Turnstile } from "@marsidev/react-turnstile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 export function Contact({ es }: { es: boolean }) {
   const [token, set] = useState(""),
     [state, status] = useState(""),
     [key, reset] = useState(0);
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_KEY;
+  const [siteKey, configure] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/contact", { signal: controller.signal, cache: "no-store" })
+      .then(async (res) => {
+        if (
+          !res.ok ||
+          !res.headers.get("content-type")?.includes("application/json")
+        )
+          return;
+        const data = await res.json();
+        if (typeof data.siteKey === "string") configure(data.siteKey);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   if (!siteKey) return null;
   return (
     <form
       onSubmit={async (e) => {
         e.preventDefault();
+        if (!token || state === "pending") return;
         const form = e.currentTarget;
         status("pending");
         try {
@@ -22,6 +38,22 @@ export function Contact({ es }: { es: boolean }) {
               token,
             }),
           });
+          if (res.status === 429) {
+            status(
+              es
+                ? "Demasiados intentos. Espera un minuto."
+                : "Too many attempts. Wait one minute.",
+            );
+            return;
+          }
+          if (res.status === 400) {
+            status(
+              es
+                ? "Revisa tu nombre, correo y mensaje."
+                : "Check your name, email and message.",
+            );
+            return;
+          }
           if (!res.ok || !(await res.json()).accepted) throw Error();
           form.reset();
           status(
@@ -63,7 +95,13 @@ export function Contact({ es }: { es: boolean }) {
       </label>
       <label>
         {es ? "Mensaje" : "Message"}
-        <textarea name="message" required minLength={10} maxLength={3000} />
+        <textarea
+          name="message"
+          rows={5}
+          required
+          minLength={10}
+          maxLength={3000}
+        />
       </label>
       <p>
         {es
@@ -74,13 +112,27 @@ export function Contact({ es }: { es: boolean }) {
         key={key}
         siteKey={siteKey}
         onSuccess={set}
+        onError={() => {
+          set("");
+          status(
+            es
+              ? "No se pudo verificar. Usa el enlace de correo."
+              : "Verification failed. Use the email link.",
+          );
+        }}
         onExpire={() => set("")}
-        options={{ size: "flexible", language: es ? "es" : "en" }}
+        options={{
+          action: "contact",
+          size: "flexible",
+          language: es ? "es" : "en",
+        }}
       />
       <button disabled={!token || state === "pending"}>
         {es ? "Enviar" : "Send"} →
       </button>
-      <p role="status">{state === "pending" ? "…" : state}</p>
+      <p role="status">
+        {state === "pending" ? (es ? "Enviando…" : "Sending…") : state}
+      </p>
     </form>
   );
 }

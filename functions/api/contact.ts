@@ -1,10 +1,23 @@
 import { z } from "zod";
+import { email as recipient } from "../../src/content/site";
 type Env = {
+  TURNSTILE_SITE_KEY?: string;
+  CONTACT_LIMIT?: {
+    limit: (input: { key: string }) => Promise<{ success: boolean }>;
+  };
   TURNSTILE_SECRET: string;
   RESEND_KEY: string;
   MAIL_FROM: string;
-  MAIL_TO: string;
 };
+export function ready(env: Env) {
+  return Boolean(
+    env.CONTACT_LIMIT &&
+    env.TURNSTILE_SITE_KEY &&
+    env.TURNSTILE_SECRET &&
+    env.RESEND_KEY &&
+    z.email().safeParse(env.MAIL_FROM).success,
+  );
+}
 const schema = z.object({
   name: z.string().trim().min(2).max(90),
   email: z.email().max(254),
@@ -31,15 +44,13 @@ export async function onRequestPost({
     return reply(413);
   const result = schema.safeParse(await request.json().catch(() => null));
   if (!result.success) return reply(400);
-  if (
-    !env.TURNSTILE_SECRET ||
-    !env.RESEND_KEY ||
-    !env.MAIL_FROM ||
-    !env.MAIL_TO
-  )
-    return reply(503);
+  if (!ready(env) || !env.CONTACT_LIMIT) return reply(503);
   const { name, email, message, token } = result.data;
   try {
+    const { success } = await env.CONTACT_LIMIT.limit({
+      key: request.headers.get("CF-Connecting-IP") || "unknown",
+    });
+    if (!success) return reply(429);
     const verification = await fetch(
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
       {
@@ -51,11 +62,18 @@ export async function onRequestPost({
         signal: AbortSignal.timeout(8000),
       },
     );
+    if (!verification.ok) return reply(502);
     const check = (await verification.json()) as {
       success: boolean;
       hostname: string;
+      action: string;
     };
-    if (!check.success || check.hostname !== url.hostname) return reply(403);
+    if (
+      !check.success ||
+      check.action !== "contact" ||
+      check.hostname !== url.hostname
+    )
+      return reply(403);
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -64,7 +82,7 @@ export async function onRequestPost({
       },
       body: JSON.stringify({
         from: env.MAIL_FROM,
-        to: [env.MAIL_TO],
+        to: [recipient],
         subject: "Contacto · Johan Escobar",
         reply_to: email,
         text: [name, email, message].join("\n\n"),
