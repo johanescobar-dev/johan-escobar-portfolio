@@ -48,7 +48,20 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           echo "$GITHUB_SHA" > out/revision.txt
-          npx wrangler deploy --keep-vars
+          node <<'NODE'
+          const {spawnSync} = require('node:child_process');
+          const token = process.env.CLOUDFLARE_API_TOKEN.trim();
+          if (!/^[A-Za-z0-9_-]+$/.test(token)) {
+            console.error('::error::CLOUDFLARE_API_TOKEN must contain only the token value. Replace the repository secret.');
+            process.exit(1);
+          }
+          console.log('::add-mask::' + token);
+          const result = spawnSync(process.execPath, ['node_modules/wrangler/bin/wrangler.js', 'deploy', '--keep-vars'], {
+            stdio: 'inherit',
+            env: {...process.env, CLOUDFLARE_API_TOKEN: token}
+          });
+          process.exit(result.status ?? 1);
+          NODE
       - name: Verify deployed revision and public navigation
         if: steps.release.outputs.ready == 'true'
         env:
