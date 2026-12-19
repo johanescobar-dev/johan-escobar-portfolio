@@ -127,7 +127,7 @@ test("recruiters can find skills and supporting evidence in both languages", asy
   for (const lang of ["es", "en"]) {
     await page.goto("/" + lang + "/");
     const profile =
-      "https://www.linkedin.com/in/johan-samir-arango-escobar-184a2a38b";
+      "https://www.linkedin.com/in/johan-sammir-arango-escobar-184a2a38b";
     for (const section of [".hero", "#contact"]) {
       await expect(
         page.locator(section + ' a[href="' + profile + '"]'),
