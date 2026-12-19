@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { email as recipient } from "../../src/content/site";
+import { email as recipient } from "../../src/content/contact";
 type Env = {
   TURNSTILE_SITE_KEY?: string;
   CONTACT_LIMIT?: {
