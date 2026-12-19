@@ -49,3 +49,32 @@ test("published contact and demo capture", async ({ page }) => {
     .poll(() => shot.evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBe(1360);
 });
+test("live contact configuration and invalid input", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  test.skip(!process.env.TEST_URL, "Static preview excludes the Worker");
+  const config = await request.get("/api/contact");
+  expect(config.status()).toBe(200);
+  expect(config.headers()["cache-control"]).toContain("no-store");
+  const data = await config.json();
+  expect(Object.keys(data)).toEqual(["siteKey"]);
+  const invalid = await request.post("/api/contact", {
+    headers: { Origin: new URL(baseURL!).origin },
+    data: { message: "Incomplete" },
+  });
+  expect(invalid.status()).toBe(400);
+  expect(await invalid.json()).toEqual({ accepted: false });
+  for (const locale of ["es", "en"]) {
+    const loaded = page.waitForResponse(
+      (res) => res.url().endsWith("/api/contact") && res.status() === 200,
+    );
+    await page.goto("/" + locale + "/");
+    await loaded;
+    await expect(page.locator("#contact form")).toHaveCount(
+      data.siteKey ? 1 : 0,
+    );
+    await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
+  }
+});
