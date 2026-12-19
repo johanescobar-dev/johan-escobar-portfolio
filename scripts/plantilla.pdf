@@ -1,0 +1,1139 @@
+%PDF-1.3
+%âãÏÓ
+1 0 obj
+<<
+/AcroForm 2 0 R
+/Lang (es)
+/PageMode /UseNone
+/Pages 49 0 R
+/Type /Catalog
+>>
+endobj
+2 0 obj
+<<
+/DA (\057Cour 0 Tf 0 g)
+/DR <<
+/Encoding <<
+/RLAFencoding 3 0 R
+>>
+/Font <<
+/Cour 4 0 R
+/HeBo 5 0 R
+/Helv 6 0 R
+>>
+>>
+/Fields [ 7 0 R 10 0 R 13 0 R 15 0 R 18 0 R 21 0 R 24 0 R 26 0 R 29 0 R 32 0 R 35 0 R 38 0 R 41 0 R 44 0 R ]
+/NeedAppearances false
+>>
+endobj
+3 0 obj
+<<
+/Type /Encoding
+/Differences [ 24 /breve /caron /circumflex /dotaccent /hungarumlaut /ogonek /ring /tilde 39 /quotesingle 96 /grave 128 /bullet /dagger /daggerdbl /ellipsis /emdash /endash /florin /fraction /guilsinglleft /guilsinglright /minus /perthousand /quotedblbase /quotedblleft /quotedblright /quoteleft /quoteright /quotesinglbase /trademark /fi /fl /Lslash /OE /Scaron /Ydieresis /Zcaron /dotlessi /lslash /oe /scaron /zcaron 160 /Euro 164 /currency 166 /brokenbar 168 /dieresis /copyright /ordfeminine 172 /logicalnot /.notdef /registered /macron /degree /plusminus /twosuperior /threesuperior /acute /mu 183 /periodcentered /cedilla /onesuperior /ordmasculine 188 /onequarter /onehalf /threequarters 192 /Agrave /Aacute /Acircumflex /Atilde /Adieresis /Aring /AE /Ccedilla /Egrave /Eacute /Ecircumflex /Edieresis /Igrave /Iacute /Icircumflex /Idieresis /Eth /Ntilde /Ograve /Oacute /Ocircumflex /Otilde /Odieresis /multiply /Oslash /Ugrave /Uacute /Ucircumflex /Udieresis /Yacute /Thorn /germandbls /agrave /aacute /acircumflex /atilde /adieresis /aring /ae /ccedilla /egrave /eacute /ecircumflex /edieresis /igrave /iacute /icircumflex /idieresis /eth /ntilde /ograve /oacute /ocircumflex /otilde /odieresis /divide /oslash /ugrave /uacute /ucircumflex /udieresis /yacute /thorn /ydieresis ]
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Name /HeBo
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Subtype /Type1
+/Name /Helv
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+7 0 obj
+<<
+/AP <<
+/N 8 0 R
+>>
+/DA (\057Cour 16 Tf \056098039 \056101961 \056090196 rg)
+/DV (JOHAN ESCOBAR   \057   FULL STACK DEVELOPER)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 80
+/P 9 0 R
+/Rect [ 113 871 673 907 ]
+/Subtype /Widget
+/T (Encabezado)
+/TU (Encabezado)
+/Type /Annot
+/V (JOHAN ESCOBAR   \057   FULL STACK DEVELOPER)
+>>
+endobj
+8 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 560 36 ]
+/Length 184
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 560.0 36.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 554.0 36.0 re
+W
+BT
+/Cour 16.0 Tf 0.098 0.102 0.09 rg
+2 12.968 Td
+(JOHAN ESCOBAR   /   FULL STACK DEVELOPER) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+9 0 obj
+<<
+/Annots [ 7 0 R 10 0 R 13 0 R 15 0 R 18 0 R 21 0 R 24 0 R 26 0 R 29 0 R 32 0 R 35 0 R 38 0 R 41 0 R 44 0 R 47 0 R ]
+/Contents 48 0 R
+/MediaBox [ 0 0 720 935 ]
+/Parent 49 0 R
+/Resources <<
+/Font 50 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+10 0 obj
+<<
+/AP <<
+/N 11 0 R
+>>
+/DA (\057Cour 17 Tf \056709804 \056203922 \056066667 rg)
+/DV (TIPO DE PROYECTO)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 61
+/P 9 0 R
+/Rect [ 42 802 500 837 ]
+/Subtype /Widget
+/T (Categoria)
+/TU (Categoria)
+/Type /Annot
+/V (TIPO DE PROYECTO)
+>>
+endobj
+11 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 458 35 ]
+/Length 160
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 458.0 35.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 452.0 35.0 re
+W
+BT
+/Cour 17.0 Tf 0.71 0.204 0.067 rg
+2 12.154 Td
+(TIPO DE PROYECTO) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+12 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+13 0 obj
+<<
+/AP <<
+/N 14 0 R
+>>
+/DA (\057HeBo 65 Tf \056098039 \056101961 \056090196 rg)
+/DV (Tu proyecto)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 21
+/P 9 0 R
+/Rect [ 39 705 504 795 ]
+/Subtype /Widget
+/T (Proyecto)
+/TU (Proyecto)
+/Type /Annot
+/V (Tu proyecto)
+>>
+endobj
+14 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 465 90 ]
+/Length 155
+/Resources <<
+/Font <<
+/HeBo 5 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 465.0 90.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 459.0 90.0 re
+W
+BT
+/HeBo 65.0 Tf 0.098 0.102 0.09 rg
+2 21.665 Td
+(Tu proyecto) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+15 0 obj
+<<
+/AP <<
+/N 16 0 R
+>>
+/DA (\057Cour 16 Tf \056098039 \056101961 \056090196 rg)
+/DV (Tecnolog\355as utilizadas)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 91
+/P 9 0 R
+/Rect [ 42 673 676 704 ]
+/Subtype /Widget
+/T (Tecnologias)
+/TU (Tecnologias)
+/Type /Annot
+/V (Tecnolog\355as utilizadas)
+>>
+endobj
+16 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 31 ]
+/Length 166
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 31.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 31.0 re
+W
+BT
+/Cour 16.0 Tf 0.098 0.102 0.09 rg
+2 10.468 Td
+(Tecnologías utilizadas) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+17 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+18 0 obj
+<<
+/AP <<
+/N 19 0 R
+>>
+/DA (\057HeBo 26 Tf \056098039 \056101961 \056090196 rg)
+/DV (\277Qu\351 problema resolviste\077)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 56
+/P 9 0 R
+/Rect [ 42 603 676 650 ]
+/Subtype /Widget
+/T (Pregunta)
+/TU (Pregunta)
+/Type /Annot
+/V (\277Qu\351 problema resolviste\077)
+>>
+endobj
+19 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 47 ]
+/Length 169
+/Resources <<
+/Font <<
+/HeBo 5 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 47.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 47.0 re
+W
+BT
+/HeBo 26.0 Tf 0.098 0.102 0.09 rg
+2 14.166 Td
+(¿Qué problema resolviste?) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+20 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Name /HeBo
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+21 0 obj
+<<
+/AP <<
+/N 22 0 R
+>>
+/DA (\057Cour 16 Tf \056709804 \056203922 \056066667 rg)
+/DV (CONTEXTO)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 91
+/P 9 0 R
+/Rect [ 42 571 676 598 ]
+/Subtype /Widget
+/T (Titulo\1371)
+/TU (Titulo 1)
+/Type /Annot
+/V (CONTEXTO)
+>>
+endobj
+22 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 27 ]
+/Length 151
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 27.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 27.0 re
+W
+BT
+/Cour 16.0 Tf 0.71 0.204 0.067 rg
+2 8.468 Td
+(CONTEXTO) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+23 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+24 0 obj
+<<
+/AP <<
+/N 25 0 R
+>>
+/DA (\057Helv 18 Tf \056098039 \056101961 \056090196 rg)
+/DV ()
+/F 4
+/FT /Tx
+/Ff 8392704
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 414
+/P 9 0 R
+/Rect [ 42 476 676 568 ]
+/Subtype /Widget
+/T (Contenido\1371)
+/TU (Contenido 1)
+/Type /Annot
+/V ()
+>>
+endobj
+25 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 92 ]
+/Length 126
+/Resources <<
+/Font <<
+/Helv 6 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 92.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 92.0 re
+W
+BT
+/Helv 18.0 Tf 0.098 0.102 0.09 rg
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+26 0 obj
+<<
+/AP <<
+/N 27 0 R
+>>
+/DA (\057Cour 16 Tf \056709804 \056203922 \056066667 rg)
+/DV (DECISI\323N)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 91
+/P 9 0 R
+/Rect [ 42 443 676 470 ]
+/Subtype /Widget
+/T (Titulo\1372)
+/TU (Titulo 2)
+/Type /Annot
+/V (DECISI\323N)
+>>
+endobj
+27 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 27 ]
+/Length 151
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 27.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 27.0 re
+W
+BT
+/Cour 16.0 Tf 0.71 0.204 0.067 rg
+2 8.468 Td
+(DECISIÓN) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+28 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+29 0 obj
+<<
+/AP <<
+/N 30 0 R
+>>
+/DA (\057Helv 18 Tf \056098039 \056101961 \056090196 rg)
+/DV ()
+/F 4
+/FT /Tx
+/Ff 8392704
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 414
+/P 9 0 R
+/Rect [ 42 348 676 440 ]
+/Subtype /Widget
+/T (Contenido\1372)
+/TU (Contenido 2)
+/Type /Annot
+/V ()
+>>
+endobj
+30 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 92 ]
+/Length 126
+/Resources <<
+/Font <<
+/Helv 6 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 92.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 92.0 re
+W
+BT
+/Helv 18.0 Tf 0.098 0.102 0.09 rg
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+31 0 obj
+<<
+/BaseFont /Helvetica
+/Subtype /Type1
+/Name /Helv
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+32 0 obj
+<<
+/AP <<
+/N 33 0 R
+>>
+/DA (\057Cour 16 Tf \056709804 \056203922 \056066667 rg)
+/DV (RESULTADO)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 91
+/P 9 0 R
+/Rect [ 42 315 676 342 ]
+/Subtype /Widget
+/T (Titulo\1373)
+/TU (Titulo 3)
+/Type /Annot
+/V (RESULTADO)
+>>
+endobj
+33 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 27 ]
+/Length 152
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 27.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 27.0 re
+W
+BT
+/Cour 16.0 Tf 0.71 0.204 0.067 rg
+2 8.468 Td
+(RESULTADO) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+34 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+35 0 obj
+<<
+/AP <<
+/N 36 0 R
+>>
+/DA (\057Helv 18 Tf \056098039 \056101961 \056090196 rg)
+/DV ()
+/F 4
+/FT /Tx
+/Ff 8392704
+/MK <<
+/BG [ 0.964706 0.956863 0.929412 ]
+>>
+/MaxLen 414
+/P 9 0 R
+/Rect [ 42 220 676 312 ]
+/Subtype /Widget
+/T (Contenido\1373)
+/TU (Contenido 3)
+/Type /Annot
+/V ()
+>>
+endobj
+36 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 634 92 ]
+/Length 126
+/Resources <<
+/Font <<
+/Helv 6 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 634.0 92.0 re
+0.965 0.957 0.929 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 628.0 92.0 re
+W
+BT
+/Helv 18.0 Tf 0.098 0.102 0.09 rg
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+37 0 obj
+<<
+/BaseFont /Helvetica
+/Subtype /Type1
+/Name /Helv
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+38 0 obj
+<<
+/AP <<
+/N 39 0 R
+>>
+/DA (\057HeBo 23 Tf 1 1 1 rg)
+/DV (Escanea el QR para ver mi portafolio)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.098039 0.101961 0.090196 ]
+>>
+/MaxLen 46
+/P 9 0 R
+/Rect [ 42 136 480 177 ]
+/Subtype /Widget
+/T (Texto\137QR)
+/TU (Texto QR)
+/Type /Annot
+/V (Escanea el QR para ver mi portafolio)
+>>
+endobj
+39 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 438 41 ]
+/Length 168
+/Resources <<
+/Font <<
+/HeBo 5 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 438.0 41.0 re
+0.098 0.102 0.09 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 432.0 41.0 re
+W
+BT
+/HeBo 23.0 Tf 1 1 1 rg
+2 12.243 Td
+(Escanea el QR para ver mi portafolio) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+40 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Name /HeBo
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+41 0 obj
+<<
+/AP <<
+/N 42 0 R
+>>
+/DA (\057Cour 15 Tf 1 \0566 \056435294 rg)
+/DV (C\323DIGO FUENTE)
+/F 4
+/FT /Tx
+/Ff 8388608
+/MK <<
+/BG [ 0.098039 0.101961 0.090196 ]
+>>
+/MaxLen 67
+/P 9 0 R
+/Rect [ 42 100 480 128 ]
+/Subtype /Widget
+/T (Pie)
+/TU (Pie)
+/Type /Annot
+/V (C\323DIGO FUENTE)
+>>
+endobj
+42 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 438 28 ]
+/Length 150
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 438.0 28.0 re
+0.098 0.102 0.09 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 432.0 28.0 re
+W
+BT
+/Cour 15.0 Tf 1 0.6 0.435 rg
+2 9.282 Td
+(CÓDIGO FUENTE) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+43 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+44 0 obj
+<<
+/AP <<
+/N 45 0 R
+>>
+/DA (\057Cour 19 Tf 1 1 1 rg)
+/DV (github\056com\057johanescobar\055dev\057)
+/F 4
+/FT /Tx
+/Ff 8392704
+/MK <<
+/BG [ 0.098039 0.101961 0.090196 ]
+>>
+/MaxLen 192
+/P 9 0 R
+/Rect [ 42 25 480 94 ]
+/Subtype /Widget
+/T (Direccion\137visible)
+/TU (Direccion visible)
+/Type /Annot
+/V (github\056com\057johanescobar\055dev\057)
+>>
+endobj
+45 0 obj
+<<
+/Type /XObject
+/Subtype /Form
+/BBox [ 0.0 0.0 438 69 ]
+/Length 160
+/Resources <<
+/Font <<
+/Cour 4 0 R
+>>
+>>
+/FormType 1
+/Matrix [ 1 0 0 1 0 0 ]
+>>
+stream
+q
+0 0 438.0 69.0 re
+0.098 0.102 0.09 rg
+f
+Q
+q
+/Tx BMC 
+q
+2 0 432.0 69.0 re
+W
+BT
+/Cour 19.0 Tf 1 1 1 rg
+2 53.705 Td
+(github.com/johanescobar-dev/) Tj
+ET
+Q
+EMC
+Q
+
+endstream
+endobj
+46 0 obj
+<<
+/BaseFont /Courier
+/Subtype /Type1
+/Name /Cour
+/Type /Font
+/Encoding 3 0 R
+>>
+endobj
+47 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057johan\055escobar\055portfolio\056arangoescobarjohansammir\056workers\056dev\057es\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 491 14 676 199 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+48 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2735
+>>
+stream
+Gb"/l95ilZ'SZ;[.r#A8iUN]@g*-ts,;qf1Lt0:k7O1lD_r%BYp-$He:)Mu3fQB\O9XjojXf?`K:>IB]9rcB4Zi9^:I7iDRV75>>WG0i;a400"Vn4&!]=V!!%sb73<6b@q%:/eccFKJ<q2a"BqW4uae(jW\oC(r(Ro<>5;r,]tC?fCPRT0993ET$`YL'.i?EVZ:C>,gehJY;^E_b(c5/0m#]moeMlZDkMh7ZsnGT$C_I]FR>d'X$s2PZei[=)AqOQX2L5CJ#re).(D;q6ln[D&W,UV:To<,DSRs4fQEC+S7f89;OFbC-Y.?4Qrq+,nHfeFhqp*5@g65GY/j[PO5E[N/7%GPJkBZQ.MD3G5n<HLU+^k>Tl!TCQICmIIa0h_'Djr9a'abMOq%]DV\Vq&`C4d<\/C::Y&OIU8&-ZA'N0W2q3%Wc;pG,/1'sr=2TIj_N&=L%`K,]>"9jkI*ga?(Uq3atWI%gN4!]bKlS72erjtrVH!\q'.A"qmb-I]tRDJ@8l5pS_f]_T2*0!>2K-nq^g7a;T#PaDQ.KFH']=-X7,6.W3<CI0$hi"LXKFg1u[,k1ddOp=#n@f;/3"D/?^MaW``\5dD*oJF4DiqZ@I0WWunCV]EY[=Wa/u8B8tSQdF=`sE3SKk.pZ'aeML",L"4DtAJsGKY@i!![JH$%ZZ]YYY<F;_I;[?fE3T2aB@kLK[:<U((5m>W^Tdo[W8#Hp\u+l3*1bV;eJ<uGf'Fn3"44gj0C=P[Z=A,:X3K0k?6`TI]Cl"e,jKP-&p;dPprYQk^+rGNN3>:#nVAqAO);h1_(NZfJX%TQ'/C72-8?4hl4TeDil89WU21WWT['8?%$i4BFimtd>&^()[\2P]qo3F;XkK$7dnRuK_`)f0VjiA7bEF7EQ6I6A:9oTT="qZXS&:h.c)=YqLH2=nS/5lV$uSsA1TmOb=cLc:5r<;10T`ke2*5D\"r:]W@p&kB@l\Y(c=6K4Y:o0+]tQIm1>'Qjd91R:""X:5%!:RRK&mP93fBC3SMb!aKp`4;70.%/6,;_9N`QEcdr280^qp(b@%i?pYbHoW7Uf`,%I2"U"A;SOkad@&jEBJqEZ''bU"dO-F`WT'G'30b6>I"O/?0=BmGSY(f/q0Wd8EoT*`ZfLO6EFPW,RM+M$$H)"Sn]l'tT!o*S&,tDC!1ER"KOonL,B!]/WLM275K1DA$$k$nTu<?G(*REN\jl=D5BC?+s^P-!83gMOh=r(H_:t*UdL*o?cl6GHA,!5R]2>[I9hdB/'ag#n:\"@A)2Z#=[k1q\\@9(@r>M748K-;7?o7e55I9/(.Q?kX0M$*FSZ<J[Kf)9E^@doU+YAlZc./ldJMIq7'a#,':HLcPTdVGeK(.Gb)hQ:K`5%F]p+&<S%X*4"+UH7`RKi@9.U'#Vl0.W8h(dng(XPeZ)XkG\s86KK^LVFKcb<#6P?44M?]DiotV`;s5cm,!*nX&jsXR_>n%Q@/r$dYaWO:W/(6QL1721LNfGJ$-_@.HAkD+?/2<SZT,l@=E>`_FV[o6_%Ld,CFI=PmD;A+dH*<QA&_r!H&,jBQ9ZmI32#6'#)e?M1Jjaa$nO4Q=GF4$LL&m)%TWuQN\\WB/I*e(nr>J[Ij8lD86$R1SV;Xra2!<#1U&Q(J0f$R%"s2>3iH@IUpqBkAP8"mX>-)15Hg[h%^5Wu=L0lh0P^aUGSuY#2qS:ZA[%)TUYEcXd(l)t5&nu'L)Ci70`(0Q%_M;mn,u/<DY6QWT`CCpgC5\V$nMa/5]t'.YRBcc"r?o-3*>d9qD)TM*H`GiN3:O#fF0<iA=NZBO2oOI7a/aYFs1L2Y`#ZWZRBR?V;).dS(dN2U>P9JK\nS*HJ#AU])Y:H>EKg[Yi,$Uf!qIppB)f^K13to%SR9GN'h#[YpH[a/6)2=kTZh,,RPk!&d<kXU0u,+8e8.n*$p3re0kS0F[t;eCc+VH9/@e,:8%sR7J+b7^4m2,7UF[X']f,%T:q2\$4SPFqhFrNc8AQ9qIi7dcpp1a$7TG_._9?hKjdb(=@1me9AKdfA@$heqA06fJYTQuO+Sa#JC,5r=KtP-n16+()![$MHm::)@+&asFVY=;]R^7J`!'o;Af$(g:d1BU$b)C>8L1Mom6?g?1fP(r5g:7do58caS5V8K+Fsu5KKCmP.1'-En^)n,MMLhX_(L]<d#q:&AY>]o@YRRk_;AW:6krh[Oo6p%")J\";br.:ijq\e/7F;eDB,&*'K$hIQIEtj#s+!t5+TYU%^Va]a8U.nmWk9=I,aob00EE2[u6&K::\e#Jn<$_(g($reB<)FP-R=kGK1Uqb**!]_F0`#GXT@?I8@n;Ob#s)dTKg2e62.GF;?eb#Kr4"ES(G]GHg(`(^=%7@"r<YbjjXuU-,KVNXJ%-19OXpmWapDR#"@G5r`PB#R$-MVt37bjCarrB#*f;-MGJ94a]#Arj4qC>o:fp/8-:r)51gSG$tO5^'ssc,%(^[TCB%"0ll'aGf,I-?O"-8E""9EQ$(YkWHIV`RH,>F(9e3!BPKYGRrklDP3?<4JQdf.M@$2uY*]1(J^?D^c)$->+j2lXFq2)hcuK?&OENG4`N[or(s!\ul"N4oq.bOR$u7]Yn\bI">&>Z/_WNC3.Cd%9icnSK9+H&hSV=$K=@*K.cd:),i\MVJ\mM<L%Lbf86h0sGCgPVCYEnb2&U7Pq)-G[iWjB29?"[I#fP4Ns1YB\$ndTbJrDAWB=m)E!q?NU"3nO~>
+endstream
+endobj
+49 0 obj
+<<
+/Count 1
+/Kids [ 9 0 R ]
+/Type /Pages
+>>
+endobj
+50 0 obj
+<<
+/F1 51 0 R
+/F2 52 0 R
+/F3 53 0 R
+>>
+endobj
+51 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+52 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+53 0 obj
+<<
+/BaseFont /Times-Roman
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+54 0 obj
+<<
+/Author (Johan Escobar)
+/CreationDate (D\07220261219115632\05505\04700\047)
+/Creator (anonymous)
+/Keywords ()
+/ModDate (D\07220261219115632\05505\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (unspecified)
+/Title (Johan Escobar \174 Ficha Nuevo)
+/Trapped /False
+>>
+endobj
+xref
+0 55
+0000000000 65535 f 
+0000000015 00000 n 
+0000000111 00000 n 
+0000000382 00000 n 
+0000001708 00000 n 
+0000001804 00000 n 
+0000001907 00000 n 
+0000002005 00000 n 
+0000002380 00000 n 
+0000002747 00000 n 
+0000003055 00000 n 
+0000003375 00000 n 
+0000003719 00000 n 
+0000003816 00000 n 
+0000004124 00000 n 
+0000004463 00000 n 
+0000004805 00000 n 
+0000005155 00000 n 
+0000005252 00000 n 
+0000005606 00000 n 
+0000005959 00000 n 
+0000006063 00000 n 
+0000006368 00000 n 
+0000006703 00000 n 
+0000006800 00000 n 
+0000007096 00000 n 
+0000007406 00000 n 
+0000007717 00000 n 
+0000008052 00000 n 
+0000008149 00000 n 
+0000008445 00000 n 
+0000008755 00000 n 
+0000008854 00000 n 
+0000009161 00000 n 
+0000009497 00000 n 
+0000009594 00000 n 
+0000009890 00000 n 
+0000010200 00000 n 
+0000010299 00000 n 
+0000010633 00000 n 
+0000010985 00000 n 
+0000011089 00000 n 
+0000011383 00000 n 
+0000011717 00000 n 
+0000011814 00000 n 
+0000012173 00000 n 
+0000012517 00000 n 
+0000012614 00000 n 
+0000012848 00000 n 
+0000015676 00000 n 
+0000015736 00000 n 
+0000015791 00000 n 
+0000015899 00000 n 
+0000016012 00000 n 
+0000016122 00000 n 
+trailer
+<<
+/Size 55
+/Root 1 0 R
+/Info 54 0 R
+/ID [ <1e2bcf6ea0d93eb31398fbdfc3f20e0f> <1e2bcf6ea0d93eb31398fbdfc3f20e0f> ]
+>>
+startxref
+16438
+%%EOF

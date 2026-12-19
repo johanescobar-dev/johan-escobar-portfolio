@@ -2,6 +2,10 @@
   "name": "johan-escobar-portfolio",
   "private": true,
   "scripts": {
+    "fichas": "node scripts/fichas.mjs",
+    "predev": "npm run fichas",
+    "prebuild": "npm run fichas",
+    "precheck": "npm run fichas",
     "dev": "next dev",
     "build": "next build --webpack",
     "lint": "eslint src functions tests",
@@ -11,28 +15,30 @@
     "preview": "serve out -l 4173"
   },
   "dependencies": {
+    "@marsidev/react-turnstile": "latest",
     "next": "16.5.3",
+    "next-intl": "^4",
     "react": "^19",
     "react-dom": "^19",
-    "next-intl": "^4",
-    "zod": "^4",
-    "@marsidev/react-turnstile": "latest"
+    "zod": "^4"
   },
   "devDependencies": {
-    "typescript": "5",
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "4",
+    "@types/node": "22",
     "@types/react": "19",
     "@types/react-dom": "19",
-    "@types/node": "22",
     "esbuild": "0.28.2",
     "eslint": "9",
     "eslint-config-next": "16.5.3",
     "miniflare": "5.20261207.1",
+    "pdf-lib": "^1.17.1",
     "prettier": "latest",
-    "vitest": "4",
-    "@playwright/test": "latest",
-    "tailwindcss": "4",
-    "@tailwindcss/postcss": "4",
+    "qrcode": "^1.5.4",
     "serve": "latest",
+    "tailwindcss": "4",
+    "typescript": "5",
+    "vitest": "4",
     "wrangler": "4"
   }
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import imported from "./imported.json";
 export const github = "https://github.com/johanescobar-dev";
 export const company = "https://sammirtech.com";
 export const languages = ["es", "en"] as const;
@@ -12,14 +13,21 @@ const story = z.tuple([
 export const projects = z
   .array(
     z.object({
-      slug: z.string().regex(/^[a-z-]+$/),
+      slug: z.string().regex(/^[a-z0-9-]+$/),
       title: z.string(),
       tech: z.array(z.string()),
       demo: z.url().optional(),
-      file: z.string(),
+      file: z.string().optional(),
+      imported: z.boolean().optional(),
+      labels: z.array(z.string()).optional(),
+      repo: z.string().optional(),
       es: story,
       en: story,
     }),
+  )
+  .refine(
+    (items) => new Set(items.map((item) => item.slug)).size === items.length,
+    "Identificador de proyecto duplicado",
   )
   .parse([
     {
@@ -85,7 +93,12 @@ export const projects = z
         "The expected outcome is a single inventory deduction. The scenario uses a simulated provider and a local database.",
       ],
     },
+    ...imported,
   ]);
+export function sourceUrl(item: (typeof projects)[number]) {
+  const repo = item.imported ? item.repo : item.slug;
+  return repo ? github + "/" + repo : undefined;
+}
 export const catalog = [
   ["OpenDesk", "opendesk", "JavaScript · Bootstrap"],
   ["Neon Survivor", "neon-survivor", "Canvas · Three.js"],

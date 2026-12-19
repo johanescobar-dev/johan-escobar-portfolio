@@ -26,6 +26,8 @@ Usa Node.js 24 y npm 11. Desde la raíz, ejecuta `npm ci`, después `npx playwri
 
 ## Arquitectura y mantenimiento
 
+Para publicar sin editar código sigue la [guía de fichas PDF](fichas/README.md). El comando `npm run fichas` prepara los datos y las descargas antes de dev, check y build. Reinicia el servidor de desarrollo si cambias un PDF. El origen predeterminado está en src/content/origin.json. Si usas NEXT_PUBLIC_SITE_URL, expórtala también en el entorno de compilación para generar los QR.
+
 Next.js App Router prerenderiza cada idioma y proyecto. React gestiona menú, tema y formulario. Tailwind aporta la base de estilos. Los colores, las fuentes y la retícula viven en src/app/site.css. El contenido se sirve incluso si GitHub está fuera de línea.
 
 - En src/content/projects.ts añade un proyecto al esquema validado por Zod. Incluye slug, tecnologías, ruta de evidencia y cuatro textos por idioma (pregunta, resumen, decisión y alcance). Solo añade demo si existe. Revisa los diagramas, la numeración y las pruebas al cambiar los destacados. Para un enlace secundario usa catalog.

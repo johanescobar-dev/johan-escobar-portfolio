@@ -13,3 +13,5 @@ coverage/
 propuestas/
 .local/
 *.log
+public/fichas/
+src/content/imported.json

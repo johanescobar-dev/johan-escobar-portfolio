@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { projects } from "../../src/content/projects";
 test("visitors can download the matching résumé in both languages", async ({
   page,
   request,
@@ -56,12 +57,7 @@ for (const width of [375, 768, 1440]) {
 }
 test("all localized pages respond", async ({ request }) => {
   for (const folder of ["es/proyectos", "en/projects"]) {
-    for (const slug of [
-      "",
-      "billiard-management-system/",
-      "vias-buga/",
-      "sj-aurum/",
-    ]) {
+    for (const slug of ["", ...projects.map((p) => p.slug + "/")]) {
       expect((await request.get("/" + folder + "/" + slug)).status()).toBe(200);
     }
   }

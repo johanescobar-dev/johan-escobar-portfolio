@@ -7,6 +7,7 @@ import Mark from "@/components/Mark";
 import {
   Lang,
   projects,
+  sourceUrl,
   catalog,
   github,
   company,
@@ -178,21 +179,40 @@ export default async function Page({ params }: Props) {
             </a>
             <h1>{p.title}</h1>
             <small>{p.tech.join(" · ")}</small>
+            {p.imported && !es && <p>Case study in Spanish</p>}
             <h2>{p[l][0]}</h2>
             <p>{p[l][1]}</p>
             {p === projects[0] && <Shot es={es} />}
-            <h3>{es ? "Decisión técnica" : "Technical decision"}</h3>
+            <h3>
+              {p.labels?.[1] ||
+                (es ? "Decisión técnica" : "Technical decision")}
+            </h3>
             <p>{p[l][2]}</p>
-            <h3>{es ? "Alcance y verificación" : "Scope and verification"}</h3>
+            <h3>
+              {p.labels?.[2] ||
+                (es ? "Alcance y verificación" : "Scope and verification")}
+            </h3>
             <p>{p[l][3]}</p>
             <div className="actions">
-              <a href={github + "/" + slug + "/blob/main/" + p.file}>
-                {es ? "Ver implementación" : "Inspect source"} ↗
-              </a>
-              <a href={github + "/" + slug}>{t("code")} ↗</a>
+              {p.file && (
+                <a href={github + "/" + slug + "/blob/main/" + p.file}>
+                  {es ? "Ver implementación" : "Inspect source"} ↗
+                </a>
+              )}
+              {sourceUrl(p) && <a href={sourceUrl(p)}>{t("code")} ↗</a>}
+              {p.imported && (
+                <>
+                  <a download href={"/fichas/" + slug + ".pdf"}>
+                    {es ? "Ficha PDF" : "Download PDF"} ↓
+                  </a>
+                  <a download href={"/fichas/" + slug + ".png"}>
+                    {es ? "Descargar QR" : "Download QR"} ↓
+                  </a>
+                </>
+              )}
               {p.demo ? (
                 <a href={p.demo}>{t("demo")} ↗</a>
-              ) : (
+              ) : p.imported ? null : (
                 <small>
                   {es ? "Sin demo confirmada" : "No confirmed demo"}
                 </small>
@@ -213,14 +233,17 @@ export default async function Page({ params }: Props) {
             {slug && <h1 className="title">{t("all")}</h1>}
             <section id="projects">
               <div className="index">
-                <span>01 / 03　 {t("cases")}</span>
+                <span>
+                  01 / {String(projects.length).padStart(2, "0")}　 {t("cases")}
+                </span>
                 {!slug && <a href={path(l, "all")}>{t("all")} ↗</a>}
               </div>
               {projects.map((item, i) => (
                 <div key={item.slug} className={"feature f" + i}>
                   <div>
                     <small>
-                      0{i + 1}　/　{item.tech.slice(0, 3).join(" · ")}
+                      {String(i + 1).padStart(2, "0")}　/　
+                      {item.tech.slice(0, 3).join(" · ")}
                     </small>
                     <h2>
                       <a href={path(l, item.slug)}>{item.title}</a>
@@ -230,22 +253,26 @@ export default async function Page({ params }: Props) {
                     </p>
                     <div className="actions">
                       <a href={path(l, item.slug)}>{t("read")} ↗</a>
-                      <a href={github + "/" + item.slug}>{t("code")} ↗</a>
+                      {sourceUrl(item) && (
+                        <a href={sourceUrl(item)}>{t("code")} ↗</a>
+                      )}
                     </div>
                   </div>
                   {i === 0 ? (
                     <Shot es={es} />
                   ) : (
                     <div className="sequence">
-                      {(i === 1
-                        ? es
-                          ? ["Reporte", "Asignación", "Seguimiento"]
-                          : ["Report", "Assignment", "Tracking"]
-                        : es
-                          ? ["Pedido", "Reserva", "Pago"]
-                          : ["Order", "Reservation", "Payment"]
+                      {(item.imported
+                        ? item.tech.slice(0, 3)
+                        : i === 1
+                          ? es
+                            ? ["Reporte", "Asignación", "Seguimiento"]
+                            : ["Report", "Assignment", "Tracking"]
+                          : es
+                            ? ["Pedido", "Reserva", "Pago"]
+                            : ["Order", "Reservation", "Payment"]
                       ).map((s, k) => (
-                        <div key={s}>
+                        <div key={k}>
                           <small>0{k + 1}</small> {s}
                         </div>
                       ))}
