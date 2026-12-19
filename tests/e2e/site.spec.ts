@@ -1,4 +1,29 @@
 import { test, expect } from "@playwright/test";
+test("visitors can download the matching résumé in both languages", async ({
+  page,
+  request,
+}) => {
+  for (const lang of ["es", "en"]) {
+    await page.goto("/" + lang + "/");
+    const file = "johan-escobar-" + lang + ".pdf";
+    const href = "/cv/" + file;
+    for (const region of ["nav", ".hero", "#contact"]) {
+      await expect(page.locator(region + " a[download]")).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+    const response = await request.get(href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    const pending = page.waitForEvent("download");
+    await page.locator(".hero a[download]").click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(file);
+    expect(await download.failure()).toBeNull();
+  }
+});
 for (const width of [375, 768, 1440]) {
   test("portfolio at " + width, async ({ page }) => {
     const errors: string[] = [];

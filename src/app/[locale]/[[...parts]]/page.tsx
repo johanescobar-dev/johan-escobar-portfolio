@@ -1,4 +1,5 @@
 import { Skills } from "@/components/Skills";
+import { Resume } from "@/components/Resume";
 import { notFound } from "next/navigation";
 import { createTranslator } from "next-intl";
 import { Nav } from "@/components/Nav";
@@ -162,6 +163,7 @@ export default async function Page({ params }: Props) {
             </p>
             <div className="actions">
               <a href="#projects">{es ? "Ver proyectos" : "View projects"} ↓</a>
+              <Resume lang={l} />
               <a href="#skills">{es ? "Tecnologías" : "Tech stack"} ↓</a>
               <a href={github}>GitHub ↗</a>
               <a href={linkedin}>LinkedIn ↗</a>
@@ -328,6 +330,7 @@ export default async function Page({ params }: Props) {
                         : "I’m looking for full stack development opportunities. If you’re hiring, I’d love to hear about your team, product and tech stack."}
                     </p>
                     <div className="actions">
+                      <Resume lang={l} />
                       <a href={linkedin}>LinkedIn ↗</a>
                       <a href={github}>GitHub ↗</a>
                     </div>

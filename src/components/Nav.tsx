@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Resume } from "./Resume";
 import { path } from "@/content/routes";
 import type { Lang } from "@/content/projects";
 export function Nav({ lang, slug }: { lang: Lang; slug: string }) {
@@ -49,6 +50,7 @@ export function Nav({ lang, slug }: { lang: Lang; slug: string }) {
             {name}
           </a>
         ))}
+        <Resume lang={lang} />
       </nav>
       <div className="tools">
         <a
