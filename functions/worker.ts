@@ -1,4 +1,4 @@
-import { onRequestPost, ready } from "./api/contact";
+import { onRequestPost, contactConfig } from "./api/contact";
 type Env = Parameters<typeof onRequestPost>[0]["env"] & {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 };
@@ -8,7 +8,7 @@ const worker = {
       return env.ASSETS.fetch(request);
     if (request.method === "GET")
       return Response.json(
-        { siteKey: ready(env) ? env.TURNSTILE_SITE_KEY : null },
+        { siteKey: contactConfig(env)?.siteKey ?? null },
         { headers: { "Cache-Control": "no-store" } },
       );
     if (request.method !== "POST") return new Response(null, { status: 405 });

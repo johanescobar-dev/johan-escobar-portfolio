@@ -51,6 +51,31 @@ const tokenResult = {
   action: "contact",
 };
 afterEach(() => vi.unstubAllGlobals());
+test.each([" private\n", " https://formspree.io/f/private/ "])(
+  "accept a copied form ID or endpoint and normalize the destination",
+  async (value) => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(tokenResult))
+      .mockResolvedValueOnce(Response.json({ ok: true }));
+    vi.stubGlobal("fetch", fetch);
+    const response = await post({ ...settings, FORMSPREE_FORM_ID: value });
+    expect(response.status).toBe(200);
+    expect(fetch.mock.calls[1][0]).toBe("https://formspree.io/f/private");
+  },
+);
+test.each([
+  "https://example.org/f/private",
+  "private?other",
+  "https://formspree.io/f/../private",
+])("reject unexpected destinations", async (value) => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  expect((await post({ ...settings, FORMSPREE_FORM_ID: value })).status).toBe(
+    503,
+  );
+  expect(fetch).not.toHaveBeenCalled();
+});
 function post(env = settings) {
   const body = JSON.stringify({
     name: "Test",
