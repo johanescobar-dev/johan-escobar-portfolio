@@ -1,9 +1,13 @@
+import { base } from "@/content/site";
 import { languages } from "@/content/projects";
 import "../site.css";
 export function generateStaticParams() {
   return languages.map((locale) => ({ locale }));
 }
-export const metadata = { icons: { icon: "/icon.svg" } };
+export const metadata = {
+  metadataBase: new URL(base),
+  icons: { icon: "/icon.svg" },
+};
 export default async function Layout({
   children,
   params,

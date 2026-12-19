@@ -6,3 +6,7 @@ test("each localized case has a unique link", () => {
   expect(path("es", "all")).toBe("/es/proyectos/");
   expect(path("en", "vias-buga")).toBe("/en/projects/vias-buga/");
 });
+import { base } from "../../src/content/site";
+test("canonical origin is a valid HTTPS URL", () => {
+  expect(new URL(base).protocol).toBe("https:");
+});

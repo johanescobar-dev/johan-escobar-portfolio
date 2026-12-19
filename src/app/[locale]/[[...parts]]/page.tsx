@@ -25,7 +25,7 @@ export function generateStaticParams({
     ...projects.map((p) => ({ parts: [folder, p.slug] })),
   ];
 }
-const base = process.env.NEXT_PUBLIC_SITE_URL;
+import { base } from "@/content/site";
 export async function generateMetadata({ params }: Props) {
   const { locale, parts } = await params;
   const slug = parts?.[1] || (parts?.length ? "all" : "");
@@ -97,6 +97,24 @@ export default async function Page({ params }: Props) {
       </a>
       <Nav lang={l} slug={slug} />
       <main id="main">
+        {!slug && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "ProfilePage",
+                url: base + path(l),
+                mainEntity: {
+                  "@type": "Person",
+                  name: "Johan Escobar",
+                  jobTitle: "Software Developer",
+                  sameAs: [github],
+                },
+              }),
+            }}
+          />
+        )}
         {!slug && (
           <section className="hero">
             <small>Software Developer</small>
