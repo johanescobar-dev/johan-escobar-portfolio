@@ -46,7 +46,7 @@ export function Contact({ es }: { es: boolean }) {
             );
             return;
           }
-          if (res.status === 400) {
+          if (res.status === 400 || res.status === 413) {
             status(
               es
                 ? "Revisa tu nombre, correo y mensaje."
@@ -54,7 +54,30 @@ export function Contact({ es }: { es: boolean }) {
             );
             return;
           }
-          if (!res.ok || !(await res.json()).accepted) throw Error();
+          const result = await res.json();
+          if (res.status === 403 || result.code === "verification") {
+            status(
+              (es
+                ? "El servidor no pudo validar la verificación. Usa el enlace de correo."
+                : "The server could not verify the request. Use the email link.") +
+                " (" +
+                (result.code || "origin") +
+                ")",
+            );
+            return;
+          }
+          if (res.status === 503 || result.code?.startsWith("provider_")) {
+            status(
+              (es
+                ? "El servicio de contacto no está disponible. Usa el enlace de correo."
+                : "The contact service is unavailable. Use the email link.") +
+                " (" +
+                (result.code || res.status) +
+                ")",
+            );
+            return;
+          }
+          if (!res.ok || !result.accepted) throw Error();
           form.reset();
           status(
             es
@@ -64,8 +87,8 @@ export function Contact({ es }: { es: boolean }) {
         } catch {
           status(
             es
-              ? "No se pudo enviar. Inténtalo de nuevo."
-              : "Could not send. Please retry.",
+              ? "No pude confirmar la entrega. El mensaje podría haber llegado. Si necesitas confirmación, usa el enlace de correo."
+              : "Delivery could not be confirmed. The message may have arrived. Use the email link if you need confirmation.",
           );
         } finally {
           set("");

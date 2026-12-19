@@ -23,6 +23,33 @@ const schema = z.object({
   message: z.string().trim().min(10).max(3000),
   token: z.string().min(1).max(2048),
 });
+const confirmation = z
+  .object({
+    ok: z.literal(true).optional(),
+    next: z.string().optional(),
+    error: z.never().optional(),
+    errors: z.array(z.unknown()).max(0).optional(),
+  })
+  .refine((data) => data.ok === true || Boolean(data.next?.trim()));
+
+async function readMessage(request: Request) {
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 20000) {
+      await reader.cancel();
+      return undefined;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return JSON.parse(text + decoder.decode());
+}
 export async function onRequestPost({
   request,
   env,
@@ -31,17 +58,18 @@ export async function onRequestPost({
   env: Env;
 }) {
   const url = new URL(request.url);
-  const reply = (status: number) =>
+  const reply = (status: number, code?: string) =>
     Response.json(
-      { accepted: status === 200 },
+      { accepted: status === 200, code },
       { status, headers: { "Cache-Control": "no-store" } },
     );
   if (request.headers.get("origin") !== url.origin) return reply(403);
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     return reply(415);
-  if (Number(request.headers.get("content-length") ?? Infinity) > 20000)
-    return reply(413);
-  const result = schema.safeParse(await request.json().catch(() => null));
+  if (Number(request.headers.get("content-length")) > 20000) return reply(413);
+  const body = await readMessage(request).catch(() => null);
+  if (body === undefined) return reply(413);
+  const result = schema.safeParse(body);
   if (!result.success) return reply(400);
   const config = contactConfig(env);
   if (!config) return reply(503);
@@ -62,23 +90,41 @@ export async function onRequestPost({
         signal: AbortSignal.timeout(8000),
       },
     );
-    if (!verification.ok) return reply(502);
+    if (!verification.ok) return reply(502, "verification");
     const check = (await verification.json()) as {
       success: boolean;
       hostname: string;
       action: string;
+      "error-codes"?: string[];
     };
-    if (
-      !check.success ||
-      check.action !== "contact" ||
-      check.hostname !== url.hostname
-    )
-      return reply(403);
+    if (!check.success) {
+      const reason = check["error-codes"]?.[0];
+      return reply(
+        403,
+        reason &&
+          [
+            "invalid-input-secret",
+            "invalid-input-response",
+            "timeout-or-duplicate",
+            "internal-error",
+          ].includes(reason)
+          ? reason
+          : "verification",
+      );
+    }
+    if (check.action !== "contact") return reply(403, "action");
+    if (check.hostname !== url.hostname) return reply(403, "hostname");
+  } catch {
+    return reply(502, "verification");
+  }
+  try {
     const sent = await fetch("https://formspree.io/f/" + config.formId, {
       method: "POST",
       redirect: "error",
       headers: {
         Accept: "application/json",
+        Origin: url.origin,
+        Referer: url.origin + "/",
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -90,10 +136,12 @@ export async function onRequestPost({
       signal: AbortSignal.timeout(10000),
     });
     if (sent.status === 429) return reply(429);
-    if (!sent.ok) return reply(502);
-    const data = (await sent.json()) as { ok?: boolean; errors?: unknown[] };
-    return reply(data.ok === true && !data.errors?.length ? 200 : 502);
+    if (!sent.ok) return reply(502, "provider_" + sent.status);
+    const data = await sent.json();
+    return confirmation.safeParse(data).success
+      ? reply(200)
+      : reply(502, "unconfirmed");
   } catch {
-    return reply(502);
+    return reply(502, "unconfirmed");
   }
 }
