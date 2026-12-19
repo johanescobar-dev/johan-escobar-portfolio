@@ -83,6 +83,16 @@ test("live contact configuration and invalid input", async ({
     await expect(page.locator("#contact form")).toHaveCount(
       data.siteKey ? 1 : 0,
     );
+    if (data.siteKey) {
+      await expect(page.locator("#contact form")).toContainText(
+        locale === "es"
+          ? "Usaré tu correo para responder a tu mensaje."
+          : "I’ll use your email address to reply to your message.",
+      );
+    }
+    await expect(page.locator("main")).not.toContainText(
+      /Formspree|Cloudflare/i,
+    );
     await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
   }
 });

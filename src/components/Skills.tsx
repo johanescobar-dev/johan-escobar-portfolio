@@ -39,11 +39,11 @@ const cases = [
   [
     "Pruebas y despliegue",
     "Testing and deployment",
-    "Git · Vitest · Playwright · GitHub Actions · Cloudflare Workers",
-    "Este portafolio incluye pruebas de validación y navegación. GitHub Actions comprueba que la versión publicada en Cloudflare coincide con el commit que pasó las pruebas.",
-    "This portfolio includes validation and browser tests. GitHub Actions checks that the release on Cloudflare matches the commit that passed the tests.",
+    "Git · Vitest · Playwright · GitHub Actions",
+    "Automatizo pruebas para comprobar cómo responde un formulario ante datos incorrectos y si la navegación funciona en pantallas de distintos tamaños.",
+    "I automate tests to check how forms handle invalid input and whether navigation works across screen sizes.",
     "",
-    "GitHub Actions",
+    "GitHub",
   ],
 ];
 const foundations = [
@@ -89,15 +89,7 @@ export function Skills({ lang }: { lang: Lang }) {
             <h3>{es ? title : en}</h3>
             <strong>{stack}</strong>
             <p>{es ? desc : english}</p>
-            <a
-              href={
-                slug
-                  ? path(lang, slug)
-                  : github + "/johan-escobar-portfolio/actions"
-              }
-            >
-              {name} ↗
-            </a>
+            <a href={slug ? path(lang, slug) : github}>{name} ↗</a>
           </div>
         ))}
         <div className="skill">

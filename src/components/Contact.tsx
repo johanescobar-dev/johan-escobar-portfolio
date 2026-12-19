@@ -128,8 +128,8 @@ export function Contact({ es }: { es: boolean }) {
       </label>
       <p>
         {es
-          ? "Uso estos datos para responder a tu consulta. Cloudflare verifica el envío y Formspree almacena el mensaje y me lo envía por correo."
-          : "I use these details to reply. Cloudflare verifies the submission and Formspree stores your message and emails it to me."}
+          ? "Usaré tu correo para responder a tu mensaje."
+          : "I’ll use your email address to reply to your message."}
       </p>
       <Turnstile
         key={key}
