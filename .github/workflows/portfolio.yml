@@ -13,10 +13,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      NEXT_PUBLIC_TURNSTILE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -26,9 +26,38 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - run: npx wrangler deploy --dry-run
+      - name: Check release configuration
+        id: release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [[ -n "$ACCOUNT" && -n "$TOKEN" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::warning::Deployment skipped. Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN.'
+          fi
       - name: Release validated export
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+        if: steps.release.outputs.ready == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx wrangler deploy --keep-vars
+        run: |
+          echo "$GITHUB_SHA" > out/revision.txt
+          npx wrangler deploy --keep-vars
+      - name: Verify deployed revision and public navigation
+        if: steps.release.outputs.ready == 'true'
+        env:
+          TEST_URL: https://johan-escobar-portfolio.arangoescobarjohansammir.workers.dev
+        run: |
+          for attempt in {1..12}; do
+            if [[ "$(curl -fsS --max-time 10 "$TEST_URL/revision.txt?v=$GITHUB_SHA")" == "$GITHUB_SHA" ]]; then
+              npm run e2e
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Production revision could not be verified.'
+          exit 1
