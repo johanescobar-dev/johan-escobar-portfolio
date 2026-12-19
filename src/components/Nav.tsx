@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { path, Lang } from "@/content/projects";
+import { path } from "@/content/routes";
+import type { Lang } from "@/content/projects";
 export function Nav({ lang, slug }: { lang: Lang; slug: string }) {
   const [open, set] = useState(false);
   const es = lang === "es",
@@ -21,7 +22,7 @@ export function Nav({ lang, slug }: { lang: Lang; slug: string }) {
         }
       }}
     >
-      <a className="signature" href={path(lang)} aria-label="Johan Escobar">
+      <a className="signature" href={path(lang)} aria-label="JE/ Johan Escobar">
         JE/
       </a>
       <nav id="links" data-open={open} onClick={() => set(false)}>
@@ -53,7 +54,7 @@ export function Nav({ lang, slug }: { lang: Lang; slug: string }) {
         <a
           href={path(other, slug)}
           hrefLang={other}
-          aria-label={es ? "English" : "Español"}
+          aria-label={es ? "ES / EN · English" : "EN / ES · Español"}
         >
           {es ? "ES / EN" : "EN / ES"}
         </a>

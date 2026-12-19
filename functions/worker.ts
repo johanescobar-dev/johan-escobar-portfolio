@@ -2,7 +2,7 @@ import { onRequestPost } from "./api/contact";
 type Env = Parameters<typeof onRequestPost>[0]["env"] & {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 };
-export default {
+const worker = {
   fetch(request: Request, env: Env) {
     if (new URL(request.url).pathname !== "/api/contact")
       return env.ASSETS.fetch(request);
@@ -10,3 +10,5 @@ export default {
     return onRequestPost({ request, env });
   },
 };
+
+export default worker;

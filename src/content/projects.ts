@@ -93,15 +93,4 @@ export const catalog = [
   ["School Management System", "school-management-system", "Java"],
   ["Penalty Game", "penalty-game-python", "Python"],
 ];
-export function path(lang: Lang, slug = "") {
-  return (
-    "/" +
-    lang +
-    "/" +
-    (slug
-      ? (lang === "es" ? "proyectos" : "projects") +
-        "/" +
-        (slug === "all" ? "" : slug + "/")
-      : "")
-  );
-}
+export { path } from "./routes";
