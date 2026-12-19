@@ -27,7 +27,7 @@ export function generateStaticParams({
   ];
 }
 import Image from "next/image";
-import { base, email } from "@/content/site";
+import { base, email, linkedin } from "@/content/site";
 export async function generateMetadata({ params }: Props) {
   const { locale, parts } = await params;
   const slug = parts?.[1] || (parts?.length ? "all" : "");
@@ -36,15 +36,17 @@ export async function generateMetadata({ params }: Props) {
     project?.title ||
       (slug ? (locale === "es" ? "Proyectos" : "Projects") : ""),
     "Johan Escobar",
-    "Software Developer",
+    locale === "es"
+      ? "Desarrollador de software full stack"
+      : "Full Stack Software Developer",
   ]
     .filter(Boolean)
     .join(" · ");
   const description =
     project?.[locale][1] ||
     (locale === "es"
-      ? "Desarrollador de software en Buga, Colombia. TypeScript, React, Node.js y PostgreSQL en proyectos de comercio electrónico, gestión de caja y mapas."
-      : "Software developer in Buga, Colombia. TypeScript, React, Node.js and PostgreSQL for e-commerce, point of sale and mapping projects.");
+      ? "Desarrollador full stack en Buga, Colombia. Proyectos con TypeScript, React, Node.js y PostgreSQL. Explora el código, las demos y mi hoja de vida."
+      : "Full stack developer in Buga, Colombia. Explore my TypeScript, React, Node.js and PostgreSQL projects, source code, live demos and résumé.");
   return {
     title,
     description,
@@ -61,7 +63,17 @@ export async function generateMetadata({ params }: Props) {
       title,
       description,
       type: "website",
-      images: base ? [base + "/social.png"] : [],
+      url: base + path(locale, slug),
+      locale: locale === "es" ? "es_CO" : "en_US",
+      siteName: "Johan Escobar",
+      images: [
+        {
+          url: base + "/social.png",
+          width: 1200,
+          height: 630,
+          alt: "Johan Escobar · Software Developer · TypeScript, React, Node.js, PostgreSQL",
+        },
+      ],
     },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -116,7 +128,7 @@ export default async function Page({ params }: Props) {
                     name: "Sammir Technologies",
                     url: company,
                   },
-                  sameAs: [github],
+                  sameAs: [github, linkedin],
                   knowsAbout: [
                     "TypeScript",
                     "JavaScript",
@@ -132,7 +144,11 @@ export default async function Page({ params }: Props) {
         )}
         {!slug && (
           <section className="hero">
-            <small>Software Developer</small>
+            <small>
+              {es
+                ? "Desarrollador de software · Full stack"
+                : "Software Developer · Full stack"}
+            </small>
             <h1>
               Johan
               <br />
@@ -141,13 +157,14 @@ export default async function Page({ params }: Props) {
             <Mark />
             <p>
               {es
-                ? "Soy desarrollador de software en Buga, Colombia. Uso TypeScript, React, Node.js y SQL en proyectos como una caja que funciona sin internet y un mapa para reportar daños viales."
-                : "I build software in Buga, Colombia. I use TypeScript, React, Node.js and SQL in projects ranging from an offline point of sale to a map for reporting road damage."}
+                ? "Desarrollo aplicaciones con TypeScript, React, Node.js y PostgreSQL. He trabajado en una caja que registra ventas sin internet y en un mapa para reportar daños viales en Buga, Colombia."
+                : "I build applications with TypeScript, React, Node.js and PostgreSQL. My projects include an offline point of sale and a map for reporting road damage in Buga, Colombia."}
             </p>
             <div className="actions">
               <a href="#projects">{es ? "Ver proyectos" : "View projects"} ↓</a>
               <a href="#skills">{es ? "Tecnologías" : "Tech stack"} ↓</a>
               <a href={github}>GitHub ↗</a>
+              <a href={linkedin}>LinkedIn ↗</a>
               <a href="#contact">{es ? "Contacto" : "Contact"} ↘</a>
             </div>
           </section>
@@ -305,9 +322,15 @@ export default async function Page({ params }: Props) {
                 <section className="split" id="contact">
                   <h2>{es ? "Contacto" : "Contact"}</h2>
                   <div>
-                    <a className="label" href={github}>
-                      GitHub / johanescobar-dev ↗
-                    </a>
+                    <p>
+                      {es
+                        ? "Busco oportunidades de desarrollo full stack. Si tienes una vacante, cuéntame sobre el equipo, el producto y las tecnologías que usan."
+                        : "I’m looking for full stack development opportunities. If you’re hiring, I’d love to hear about your team, product and tech stack."}
+                    </p>
+                    <div className="actions">
+                      <a href={linkedin}>LinkedIn ↗</a>
+                      <a href={github}>GitHub ↗</a>
+                    </div>
                     <p>
                       <a className="email" href={"mailto:" + email}>
                         {email}

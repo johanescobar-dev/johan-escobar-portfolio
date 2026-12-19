@@ -101,6 +101,24 @@ test("recruiters can find skills and supporting evidence in both languages", asy
 }) => {
   for (const lang of ["es", "en"]) {
     await page.goto("/" + lang + "/");
+    const profile =
+      "https://www.linkedin.com/in/johan-samir-arango-escobar-184a2a38b";
+    for (const section of [".hero", "#contact"]) {
+      await expect(
+        page.locator(section + ' a[href="' + profile + '"]'),
+      ).toBeVisible();
+    }
+    await expect(page.locator(".hero small")).toContainText(/Full stack/i);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      (await page
+        .locator('link[rel="canonical"]')
+        .getAttribute("href")) as string,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /^https:\/\/.+\/social\.png$/,
+    );
     await page.locator('.hero a[href="#skills"]').click();
     const skills = page.locator("#skills");
     for (const tech of [
