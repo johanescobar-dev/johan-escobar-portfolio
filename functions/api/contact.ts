@@ -120,7 +120,7 @@ export async function onRequestPost({
   try {
     const sent = await fetch("https://formspree.io/f/" + config.formId, {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       headers: {
         Accept: "application/json",
         Origin: url.origin,
