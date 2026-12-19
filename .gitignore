@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.env*
+.dev.vars*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+coverage/
+propuestas/
+.local/
+*.log
