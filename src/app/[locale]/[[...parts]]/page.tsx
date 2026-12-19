@@ -268,8 +268,8 @@ export default async function Page({ params }: Props) {
                   <div>
                     <p>
                       {es
-                        ? "Soy Johan Escobar, técnico en Programación de Software Libre. Continúo mi formación en desarrollo de software en IUTEDE. Me interesa cómo se conectan las acciones de una persona con los datos que guarda una aplicación."
-                        : "I’m Johan Escobar. I completed a technical qualification in free software programming and continue studying software development at IUTEDE. I’m interested in how user actions translate into the data an application stores."}
+                        ? "Soy Johan Escobar, técnico en Programación de Software Libre. Planeo iniciar el tecnólogo en Desarrollo de Software en IUTEDE en enero de 2027. Me interesa cómo se conectan las acciones de una persona con los datos que guarda una aplicación."
+                        : "I’m Johan Escobar. I completed a technical qualification in free software programming and plan to begin a technology degree in software development at IUTEDE in January 2027. I’m interested in how user actions translate into the data an application stores."}
                     </p>
                   </div>
                 </section>
@@ -312,13 +312,17 @@ export default async function Page({ params }: Props) {
                         ? "Tecnólogo en Desarrollo de Software"
                         : "Technology degree in Software Development"}
                     </h3>
-                    {es ? "En formación" : "In progress"}
+                    {es
+                      ? "Previsto de enero a diciembre de 2027"
+                      : "Planned for January to December 2027"}
                     <h3>
                       {es
                         ? "Técnico en Programación de Software Libre"
                         : "Technical qualification in Free Software Programming"}
                     </h3>
-                    {es ? "Finalizado" : "Completed"}
+                    {es
+                      ? "Finalizado · enero de 2025 a noviembre de 2026"
+                      : "Completed · January 2025 to November 2026"}
                   </div>
                 </section>
                 <section className="split" id="contact">
