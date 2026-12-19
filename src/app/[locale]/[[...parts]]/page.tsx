@@ -110,6 +110,11 @@ export default async function Page({ params }: Props) {
                   "@type": "Person",
                   name: "Johan Escobar",
                   jobTitle: "Software Developer",
+                  affiliation: {
+                    "@type": "Organization",
+                    name: "Sammir Technologies",
+                    url: company,
+                  },
                   sameAs: [github],
                 },
               }),
@@ -237,11 +242,29 @@ export default async function Page({ params }: Props) {
                         ? "Soy Johan Escobar, técnico en Programación de Software Libre. Continúo mi formación en desarrollo de software en IUTEDE. Me interesa cómo se conectan las acciones de una persona con los datos que guarda una aplicación."
                         : "I’m Johan Escobar. I completed a technical qualification in free software programming and continue studying software development at IUTEDE. I’m interested in how user actions translate into the data an application stores."}
                     </p>
-                    <h3>Sammir Technologies</h3>
+                  </div>
+                </section>
+                <section
+                  id="sammir"
+                  className="split"
+                  aria-labelledby="company-title"
+                >
+                  <div>
+                    <small>
+                      {es ? "Fundador · Colombia" : "Founder · Colombia"}
+                    </small>
+                    <h2 id="company-title">Sammir Technologies</h2>
+                  </div>
+                  <div>
                     <p>
                       {es
-                        ? "Fundé Sammir Technologies, una iniciativa de desarrollo web y software en Colombia."
-                        : "I founded Sammir Technologies, a web and software development venture in Colombia."}
+                        ? "Fundé Sammir Technologies para ayudar a las empresas a resolver problemas cotidianos con software. Una tienda en línea, por ejemplo, necesita conectar lo que ve el comprador en el catálogo con la forma en que el negocio recibe y gestiona cada pedido."
+                        : "I founded Sammir Technologies to help businesses solve everyday problems with software. An online store, for example, needs to connect what shoppers see in the catalog with how the business receives and manages each order."}
+                    </p>
+                    <p className="mt-4">
+                      {es
+                        ? "Sammir ofrece desarrollo web, comercio electrónico, software a medida y automatización de procesos."
+                        : "Sammir offers web development, e-commerce, custom software and process automation."}
                     </p>
                     <a className="label" href={company}>
                       sammirtech.com ↗

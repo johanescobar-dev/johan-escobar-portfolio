@@ -358,6 +358,11 @@ form button:disabled {
 .split > div {
   min-width: 0;
 }
+#company-title {
+  margin-top: 0.28em;
+  font-size: clamp(2rem, 4.2vw, 4.25rem);
+  max-width: 12ch;
+}
 figure img {
   width: 100%;
 }
