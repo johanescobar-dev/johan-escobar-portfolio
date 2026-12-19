@@ -1,0 +1,36 @@
+{
+  "name": "johan-escobar-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "lint": "eslint src functions tests",
+    "format": "prettier --write src functions tests",
+    "check": "prettier --check src functions tests && tsc --noEmit && npm run lint && vitest run tests/unit",
+    "e2e": "playwright test",
+    "preview": "serve out -l 4173"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "^19",
+    "react-dom": "^19",
+    "next-intl": "^4",
+    "zod": "^4",
+    "@marsidev/react-turnstile": "latest"
+  },
+  "devDependencies": {
+    "typescript": "5",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@types/node": "22",
+    "eslint": "9",
+    "eslint-config-next": "16.5.3",
+    "prettier": "latest",
+    "vitest": "4",
+    "@playwright/test": "latest",
+    "tailwindcss": "4",
+    "@tailwindcss/postcss": "4",
+    "serve": "latest",
+    "wrangler": "4"
+  }
+}
