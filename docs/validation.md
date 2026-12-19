@@ -1,4 +1,12 @@
-# Verificación de la primera entrega
+# Verificación del portafolio
+
+## Publicación para postulaciones
+
+- GitHub Actions valida cada cambio de main, publica la exportación en Cloudflare y comprueba la revisión y la navegación públicas. El [historial de ejecuciones](https://github.com/johanescobar-dev/johan-escobar-portfolio/actions) contiene los resultados por commit.
+- Se verificó una entrega real desde la web hasta la bandeja de entrada de Gmail sin intervención manual. Formshield había clasificado dos consultas legítimas como spam. Se desactivó ese filtro en el formulario. El Worker conserva la validación de Turnstile y el límite por IP. Conviene revisar periódicamente los mensajes no deseados y el consumo del plan.
+- Los dos CV autorizados contienen una página con texto seleccionable y ocho enlaces. Se revisaron la composición y la extracción de texto. Las pruebas de navegador verifican la descarga por idioma y los enlaces de LinkedIn, además de los metadatos sociales.
+
+## Mediciones históricas
 
 Versión [79de452](https://github.com/johanescobar-dev/johan-escobar-portfolio/commit/79de452) publicada en [Cloudflare Workers](https://johan-escobar-portfolio.arangoescobarjohansammir.workers.dev/es/). Fecha de medición 19 de diciembre de 2026 UTC.
 
@@ -28,4 +36,4 @@ Los valores son de laboratorio y pueden variar. No hay datos de campo suficiente
 
 ## Alcance pendiente
 
-La publicación se ejecutó con Wrangler. La integración continua valida el código. Activar la entrega automática requiere credenciales de despliegue independientes en GitHub Actions. Queda por verificar la recepción real del formulario cuando se habiliten Turnstile y Formspree. El enlace de correo abre el cliente del visitante. No se ha probado el envío de mensajes. El CV requiere un PDF autorizado. En la revisión 750997b se ejecutaron las seis pruebas de producción en Chromium, Firefox y WebKit. Las 18 pasaron con el formulario oculto por falta de configuración.
+Quedan pendientes las capturas autorizadas para Vías Buga y SJ AURUM, la revisión con lectores de pantalla y las comprobaciones en dispositivos físicos. Los resultados históricos de Lighthouse corresponden a la revisión indicada al inicio de las mediciones.
