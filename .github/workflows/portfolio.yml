@@ -26,6 +26,8 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+        env:
+          WORKER_TEST: "1"
       - run: npx wrangler deploy --dry-run
       - name: Check release configuration
         id: release

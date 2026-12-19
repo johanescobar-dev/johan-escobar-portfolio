@@ -54,7 +54,10 @@ test("live contact configuration and invalid input", async ({
   request,
   baseURL,
 }) => {
-  test.skip(!process.env.TEST_URL, "Static preview excludes the Worker");
+  test.skip(
+    !process.env.TEST_URL && !process.env.WORKER_TEST,
+    "Static preview excludes the Worker",
+  );
   const config = await request.get("/api/contact");
   expect(config.status()).toBe(200);
   expect(config.headers()["cache-control"]).toContain("no-store");
